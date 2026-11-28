@@ -19,7 +19,7 @@
       </a>
     </div>
 
-    <ul class="hidden list-none items-center gap-x-8 lg:flex" role="list">
+    <ul class="hidden list-none items-center gap-x-1 lg:flex xl:gap-x-6" role="list">
       {{ nav handle="Main" }}
         <li>
           <a
@@ -34,7 +34,7 @@
     <div class="hidden lg:flex lg:flex-1 lg:justify-end">
       <a
         href="{{ if footer:boek_knop_link }}{{ footer:boek_knop_link }}{{ else }}/contact{{ /if }}"
-        class="knop-licht"
+        class="knop-licht whitespace-nowrap"
       >{{ footer:boek_knop_tekst ?? 'Plan een kennismaking' }}</a>
     </div>
 
