@@ -18,7 +18,9 @@
   {{ omschrijving = 'Paardencoaching bij rouw en verlies, burn-out en persoonlijke groei. Een veilige ruimte voor herstel, groei en balans.' }}
 {{ /if }}
 
-<title>{{ if pagina_titel && segment_1 }}{{ pagina_titel }} | {{ /if }}{{ site:name }}</title>
+{{# Homepage: merknaam plus waar de praktijk voor staat (SEO-titel van de pagina, anders de standaardregel). #}}
+{{ home_ondertitel = seo_titel ?? 'Paardencoaching bij burn-out, verlies en persoonlijke groei' }}
+<title>{{ if segment_1 }}{{ if pagina_titel }}{{ pagina_titel | entities }} | {{ /if }}{{ site:name | entities }}{{ else }}{{ site:name | entities }} | {{ home_ondertitel | entities }}{{ /if }}</title>
 <meta name="description" content="{{ omschrijving | trim | safe_truncate(160) | entities }}">
 {{ if seo_noindex }}
   <meta name="robots" content="noindex, follow">
@@ -27,7 +29,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="{{ site:name | entities }}">
-<meta property="og:title" content="{{ if pagina_titel && segment_1 }}{{ pagina_titel | entities }}{{ else }}{{ site:name | entities }}{{ /if }}">
+<meta property="og:title" content="{{ if segment_1 }}{{ pagina_titel | entities }}{{ else }}{{ site:name | entities }} | {{ home_ondertitel | entities }}{{ /if }}">
 <meta property="og:description" content="{{ omschrijving | trim | safe_truncate(200) | entities }}">
 <meta property="og:url" content="{{ current_url }}">
 <meta name="twitter:card" content="summary_large_image">

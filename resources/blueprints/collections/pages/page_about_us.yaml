@@ -29,7 +29,7 @@ tabs:
             field:
               type: text
               display: 'Knoptekst'
-              default: 'Boek nu'
+              default: 'Plan een kennismaking'
               width: 50
           -
             handle: header_tekst

@@ -9,14 +9,30 @@ tabs:
             field:
               type: text
               display: Naam
+              autocomplete: name
+              validate:
+                - required
           -
             handle: email
             field:
               input_type: email
               type: text
-              display: Email
+              display: E-mailadres
+              autocomplete: email
+              validate:
+                - required
+                - email
+          -
+            handle: telefoon
+            field:
+              input_type: tel
+              type: text
+              display: 'Telefoonnummer (niet verplicht)'
+              autocomplete: tel
           -
             handle: message
             field:
               type: textarea
-              display: Bericht
+              display: 'Waar wil je hulp bij?'
+              validate:
+                - required

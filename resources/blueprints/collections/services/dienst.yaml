@@ -161,6 +161,43 @@ tabs:
                             display: Beschrijving
 
       -
+        display: Veelgestelde vragen
+        instructions: 'Praktische vragen, zoals: hoe lang duurt een sessie, waar vindt het plaats, wat kost het, heb ik ervaring met paarden nodig? Leeg laten verbergt het blok.'
+        fields:
+
+          -
+            handle: faq_titel
+            field:
+              type: text
+              display: Titel
+              default: Veelgestelde vragen
+
+          -
+            handle: faq_vragen
+            field:
+              type: grid
+              display: Vragen
+              mode: stacked
+              add_row: Vraag toevoegen
+              fields:
+
+                -
+                  handle: vraag
+                  field:
+                    type: text
+                    display: Vraag
+                    validate:
+                      - required
+
+                -
+                  handle: antwoord
+                  field:
+                    type: textarea
+                    display: Antwoord
+                    validate:
+                      - required
+
+      -
         display: Extra informatie
         fields:
 

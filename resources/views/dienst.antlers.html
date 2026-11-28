@@ -3,34 +3,34 @@
   Individuele pagina voor een dienst
 #}}
 
-<section class="w-full bg-gob-blue px-6 py-20 sm:py-28 lg:px-8">
+<section class="w-full bg-gob-teal px-6 py-16 sm:py-24 lg:px-8">
   <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
 
     <div>
       {{ if dienst_bovenregel }}
-        <p class="text-base font-semibold leading-7 text-pink-300">
+        <p class="bovenregel-licht">
           {{ dienst_bovenregel }}
         </p>
       {{ /if }}
 
-      <h1 class="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      <h1 class="mt-3 text-4xl text-white sm:text-5xl">
         {{ dienst_titel ?? title }}
       </h1>
 
       {{ if dienst_intro }}
-        <div class="mt-6 max-w-2xl text-lg leading-8 text-white/90">
-          {{ dienst_intro }}
-        </div>
+        <p class="mt-6 max-w-[55ch] text-lg leading-8 text-white/90">
+          {{ dienst_intro | strip_tags | safe_truncate(200, "…") }}
+        </p>
       {{ /if }}
 
       {{ if dienst_knop_link }}
         <div class="mt-8">
           <a
             href="{{ dienst_knop_link }}"
-            class="inline-flex items-center justify-center rounded-md bg-pink-300 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            class="knop-licht"
           >
             {{ dienst_knop_tekst ?? 'Neem contact op' }}
-            <span class="ml-2" aria-hidden="true">→</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       {{ /if }}
@@ -55,30 +55,33 @@
 <section class="w-full bg-[#fffdeb] px-6 py-20 sm:py-28 lg:px-8">
   <div class="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[2fr_1fr]">
 
-    <article>
+    <article class="min-w-0">
+      {{# De hero toont alleen het begin van de intro; is die langer, dan hier volledig. #}}
+      {{ if dienst_intro && (dienst_intro | strip_tags | length) > 200 }}
+        <div class="prose prose-lg mb-10 max-w-[68ch] text-xl leading-9 text-gob-green">
+          {{ dienst_intro }}
+        </div>
+      {{ /if }}
       {{ if dienst_inhoud }}
-        <div class="prose prose-lg max-w-none text-gray-700">
+        <div class="prose prose-lg max-w-[68ch] text-gray-700 prose-headings:font-serif prose-headings:font-semibold prose-headings:text-gob-green prose-a:text-gob-rose">
           {{ dienst_inhoud }}
         </div>
       {{ /if }}
     </article>
 
     {{ if dienst_kenmerken }}
-      <aside>
-        <div class="rounded-2xl bg-white p-8 shadow-lg">
-          <h2 class="text-2xl font-bold tracking-tight text-gob-green">
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <div class="rounded-2xl bg-white p-8 ring-1 ring-gob-green/10">
+          <h2 class="text-2xl text-gob-green">
             {{ kenmerken_titel ?? 'Wat kun je verwachten?' }}
           </h2>
 
           <ul class="mt-6 space-y-4 p-0">
             {{ dienst_kenmerken }}
               <li class="flex items-start gap-3">
-                <span
-                  class="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-pink-300 text-sm font-bold text-white"
-                  aria-hidden="true"
-                >
-                  ✓
-                </span>
+                <svg class="mt-1 h-5 w-5 flex-none text-gob-teal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8" />
+                </svg>
 
                 <div>
                   {{ if kenmerk_titel }}
@@ -96,6 +99,10 @@
               </li>
             {{ /dienst_kenmerken }}
           </ul>
+
+          <a href="{{ if dienst_cta_link }}{{ dienst_cta_link }}{{ else }}/contact{{ /if }}" class="knop mt-8 w-full">
+            {{ dienst_cta_knoptekst ?? 'Plan een kennismaking' }}
+          </a>
         </div>
       </aside>
     {{ /if }}
@@ -110,17 +117,17 @@
 
       <div class="mx-auto max-w-3xl text-center">
         {{ if werkwijze_bovenregel }}
-          <p class="font-semibold text-pink-300">
+          <p class="bovenregel">
             {{ werkwijze_bovenregel }}
           </p>
         {{ /if }}
 
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-gob-green sm:text-4xl">
+        <h2 class="mt-3 text-3xl text-gob-green sm:text-4xl">
           {{ werkwijze_titel ?? 'Hoe werkt het?' }}
         </h2>
 
         {{ if werkwijze_intro }}
-          <p class="mt-6 text-lg leading-8 text-gray-700">
+          <p class="mx-auto mt-6 max-w-[65ch] text-lg leading-8 text-gray-700">
             {{ werkwijze_intro }}
           </p>
         {{ /if }}
@@ -128,13 +135,13 @@
 
       <ol class="mt-14 grid grid-cols-1 gap-8 p-0 md:grid-cols-3">
         {{ werkwijze_stappen }}
-          <li class="rounded-2xl bg-[#fffdeb] p-8 shadow-sm">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gob-blue font-bold text-white">
-              {{ index }}
+          <li class="rounded-2xl bg-[#fffdeb] p-8">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gob-teal font-serif text-lg font-semibold text-white" aria-hidden="true">
+              {{ count }}
             </span>
 
             {{ if stap_titel }}
-              <h3 class="mt-6 text-xl font-semibold text-gray-900">
+              <h3 class="mt-6 text-xl text-gob-green">
                 {{ stap_titel }}
               </h3>
             {{ /if }}
@@ -153,6 +160,50 @@
 {{ /if }}
 
 
+{{# Veelgestelde vragen: uitklapbaar (native details), plus FAQPage-gegevens voor zoekmachines. #}}
+{{ if faq_vragen }}
+  <section class="w-full bg-white px-6 py-20 sm:py-28 lg:px-8" aria-labelledby="faq-titel">
+    <div class="mx-auto max-w-3xl">
+      <h2 id="faq-titel" class="text-center text-3xl text-gob-green sm:text-4xl">
+        {{ faq_titel ?? 'Veelgestelde vragen' }}
+      </h2>
+
+      <div class="mt-12 divide-y divide-gob-green/10 border-y border-gob-green/10">
+        {{ faq_vragen }}
+          <details class="faq group">
+            <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-x-6 py-5 text-left font-serif text-lg font-semibold text-gob-green">
+              <span>{{ vraag }}</span>
+              <svg class="h-5 w-5 flex-none text-gob-rose transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" d="M10 4v12M4 10h12" />
+              </svg>
+            </summary>
+            <div class="max-w-[65ch] pb-6 text-base leading-7 text-gray-700">
+              {{ antwoord | nl2br }}
+            </div>
+          </details>
+        {{ /faq_vragen }}
+      </div>
+    </div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {{ faq_vragen }}
+        {
+          "@type": "Question",
+          "name": {{ vraag | to_json }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ antwoord | to_json }} }
+        }{{ unless last }},{{ /unless }}
+        {{ /faq_vragen }}
+      ]
+    }
+    </script>
+  </section>
+{{ /if }}
+
+
 {{ if dienst_tweede_afbeelding || dienst_extra_titel || dienst_extra_tekst }}
   <section class="w-full bg-[#fffdeb] px-6 py-20 sm:py-28 lg:px-8">
     <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
@@ -165,13 +216,13 @@
 
       <div>
         {{ if dienst_extra_titel }}
-          <h2 class="text-3xl font-bold tracking-tight text-gob-green sm:text-4xl">
+          <h2 class="text-3xl text-gob-green sm:text-4xl">
             {{ dienst_extra_titel }}
           </h2>
         {{ /if }}
 
         {{ if dienst_extra_tekst }}
-          <div class="prose prose-lg mt-6 max-w-none text-gray-700">
+          <div class="prose prose-lg mt-6 max-w-[65ch] text-gray-700">
             {{ dienst_extra_tekst }}
           </div>
         {{ /if }}
@@ -182,11 +233,11 @@
 {{ /if }}
 
 
-<section class="w-full bg-gob-blue px-6 py-20 lg:px-8">
+<section class="w-full bg-gob-teal px-6 py-20 lg:px-8">
   <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
 
     <div>
-      <h2 class="text-3xl font-bold tracking-tight text-white">
+      <h2 class="text-3xl text-white">
         {{ dienst_cta_titel ?? 'Benieuwd wat deze begeleiding voor jou kan betekenen?' }}
       </h2>
 
@@ -200,10 +251,10 @@
     <div class="md:text-right">
       <a
         href="{{ if dienst_cta_link }}{{ dienst_cta_link }}{{ else }}/contact{{ /if }}"
-        class="inline-flex rounded-md bg-pink-300 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+        class="knop-licht"
       >
-        {{ dienst_cta_knoptekst ?? 'Neem contact op' }}
-        <span class="ml-2" aria-hidden="true">→</span>
+        {{ dienst_cta_knoptekst ?? 'Plan een kennismaking' }}
+        <span aria-hidden="true">→</span>
       </a>
     </div>
 

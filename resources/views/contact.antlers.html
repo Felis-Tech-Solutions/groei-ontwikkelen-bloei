@@ -1,78 +1,103 @@
-<div class="px-6 pt-24 sm:pt-32 lg:px-8">
-    <div class="mx-auto max-w-4xl text-center">
-        {{# Staat de titel al in de hero, dan niet nog een keer tonen. #}}
-        {{ unless header_title }}
-            <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">{{ title }}</h1>
-        {{ /unless }}
-        {{# Introductietekst uit het CMS (veld "Introductietekst"), anders de standaardtekst. #}}
-        {{ if contact }}
-            <div class="prose prose-lg mx-auto mt-6 max-w-3xl text-gray-700">{{ contact }}</div>
-        {{ else }}
-            <p class="mx-auto mb-10 mt-6 max-w-3xl text-lg leading-8 text-gray-700">
-                Sta je open voor begeleiding met behulp van paardencoaching, of heb je vragen over mijn werkwijze? Ik sta klaar om je te helpen. Vul het contactformulier in en ik neem zo snel mogelijk contact met je op. Samen kijken we hoe we een passend traject kunnen vormgeven dat aansluit bij jouw behoeften en doelen.
-                Ik kijk ernaar uit om je te ontmoeten en samen een stap te zetten richting meer rust, veerkracht en balans.
-            </p>
-        {{ /if }}
-    </div>
-</div>
-<div class="px-6 lg:px-8 py-12 sm:py-24">
-    <div class="mx-auto max-w-3xl bg-white p-4 lg:p-6 rounded-xl shadow-sm border border-gray-50">
-        {{ form:create formset="contact" }}
-            {{ if success }}
-            <div class="my-4 rounded-lg border-2 border-gob-blue p-4 text-gob-blue" role="status">
-                <p>{{ formulier_succes ?? 'Bedankt! Je bericht is verzonden. Ik neem zo snel mogelijk contact met je op.' }}</p>
-            </div>
-            {{ /if }}
+{{#
+  Contactpagina.
+  Mobiel: titel en directe contactgegevens, dan meteen het formulier, daarna de introductietekst.
+  Desktop: links titel en tekst, rechts het formulier.
+  Telefoon en e-mail komen uit Globals → Footer.
+#}}
+<section class="px-6 pb-20 pt-12 sm:pt-20 lg:px-8 lg:pb-28">
+    <div class="mx-auto grid max-w-6xl gap-x-16 gap-y-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
 
-            {{ if errors }}
-            <div class="my-4 rounded-lg bg-red-600 p-4 text-white" role="alert">
-                {{ formulier_fout ?? 'Er ging iets mis. Controleer de velden hieronder en probeer het opnieuw.' }}
-            </div>
-            {{ /if }}
+        <div class="lg:col-start-1 lg:row-start-1">
+            {{# Staat de titel al in de hero, dan niet nog een keer tonen. #}}
+            {{ unless header_title }}
+                <h1 class="text-4xl text-gob-green sm:text-5xl">{{ title }}</h1>
+            {{ /unless }}
 
-            <div class="mt-10 form">
-                {{ fields }}
-                    {{ if display !== 'Turnstile Field'}}
-                        <div class="p-2">
-                            <label for="contact-form-{{ handle }}-field">{{ display }}</label>
-                            <div class="form-input-wrapper">{{ field }}</div>
-                            {{ if error }}
-                            <p class="mt-1 text-sm text-red-700">{{ error }}</p>
+            {{ if footer:phone || footer:email }}
+                <ul class="mt-6 flex flex-col gap-3 p-0 sm:flex-row sm:flex-wrap sm:gap-x-8" role="list">
+                    {{ if footer:phone }}
+                        <li>
+                            <a href="tel:{{ footer:phone | replace(' ', '') }}" class="inline-flex min-h-[44px] items-center gap-x-3 font-semibold text-gob-green underline decoration-gob-green/30 underline-offset-4 hover:decoration-gob-green">
+                                <svg class="h-5 w-5 flex-none text-gob-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                                Bel {{ footer:phone }}
+                            </a>
+                        </li>
+                    {{ /if }}
+                    {{ if footer:email }}
+                        <li>
+                            <a href="mailto:{{ footer:email }}" class="inline-flex min-h-[44px] items-center gap-x-3 font-semibold text-gob-green underline decoration-gob-green/30 underline-offset-4 hover:decoration-gob-green">
+                                <svg class="h-5 w-5 flex-none text-gob-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                                {{ footer:email }}
+                            </a>
+                        </li>
+                    {{ /if }}
+                </ul>
+            {{ /if }}
+        </div>
+
+        <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div class="rounded-2xl bg-white p-6 ring-1 ring-gob-green/10 sm:p-8">
+                <h2 class="text-2xl text-gob-green">Stuur een bericht</h2>
+
+                {{ form:create formset="contact" }}
+                    {{ if success }}
+                        <div class="mt-6 rounded-xl bg-gob-sand p-4 text-gob-green" role="status">
+                            <p>{{ formulier_succes ?? 'Bedankt! Je bericht is verzonden. Ik neem zo snel mogelijk contact met je op.' }}</p>
+                        </div>
+                    {{ /if }}
+
+                    {{ if errors }}
+                        <div class="mt-6 rounded-xl border border-red-700/30 bg-red-50 p-4 text-red-800" role="alert">
+                            {{ formulier_fout ?? 'Je bericht is nog niet verzonden. Controleer de velden die hieronder zijn gemarkeerd en probeer het opnieuw.' }}
+                        </div>
+                    {{ /if }}
+
+                    <div class="form mt-6 space-y-5">
+                        {{ fields }}
+                            {{ if display !== 'Turnstile Field' }}
+                                <div>
+                                    <label for="contact-form-{{ handle }}-field" class="mb-1.5 block font-semibold text-gob-green">{{ display }}</label>
+                                    <div class="form-input-wrapper {{ if error }}heeft-fout{{ /if }}">{{ field }}</div>
+                                    {{ if error }}
+                                        <p class="mt-1.5 text-sm font-medium text-red-800">{{ error }}</p>
+                                    {{ /if }}
+                                </div>
                             {{ /if }}
-                        </div>
-                    {{ /if }}
-                {{ /fields }}
-            </div>
+                        {{ /fields }}
+                    </div>
 
-            <div class="mt-6 md:flex flex-col md:flex-row items-center justify-between gap-x-6">
-                {{ fields }}
-                    {{ if display === 'Turnstile Field'}}
-                        <div class="p-2 mb-5 md:mb-0">
-                            <div class="form-input-wrapper">{{ field }}</div>
-                        </div>
-                    {{ /if }}
-                {{ /fields }}
-                <button
-                    type="submit"
-                    class="inline-flex items-center gap-x-1.5 rounded-md bg-pink-300 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-pink-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gob-blue transition duration-200 ease-in"
-                >
-                    {{ formulier_knoptekst ?? 'Verzenden' }}
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke-width="1.5"
-                        stroke="currentColor"
-                        class="w-6 h-6"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
-                        />
-                    </svg>
-                </button>
+                    <div class="mt-6 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+                        {{ fields }}
+                            {{ if display === 'Turnstile Field' }}
+                                <div class="form-input-wrapper">{{ field }}</div>
+                            {{ /if }}
+                        {{ /fields }}
+                        <button type="submit" class="knop">
+                            {{ formulier_knoptekst ?? 'Verstuur bericht' }}
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+                        </button>
+                    </div>
+                {{ /form:create }}
             </div>
-        {{ /form:create }}
+        </div>
+
+        <div class="lg:col-start-1 lg:row-start-2">
+            {{# Introductietekst uit het CMS (veld "Introductietekst"), anders de standaardtekst. #}}
+            {{ if contact }}
+                <div class="prose prose-lg max-w-[65ch] text-gray-700 prose-headings:font-serif prose-headings:font-semibold prose-headings:text-gob-green prose-a:text-gob-rose">{{ contact }}</div>
+            {{ else }}
+                <p class="max-w-[65ch] text-lg leading-8 text-gray-700">
+                    Sta je open voor begeleiding met behulp van paardencoaching, of heb je vragen over mijn werkwijze? Vul het formulier in en ik neem zo snel mogelijk contact met je op. Samen kijken we hoe we een passend traject kunnen vormgeven dat aansluit bij jouw behoeften en doelen.
+                </p>
+            {{ /if }}
+
+            <h2 class="mt-10 text-xl text-gob-green">Wat gebeurt er na je bericht?</h2>
+            <ol class="mt-4 space-y-3 p-0 text-gray-700" role="list">
+                <li class="flex gap-x-4"><span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-gob-sand font-serif font-semibold text-gob-green" aria-hidden="true">1</span><span>Je bericht komt direct bij mij binnen.</span></li>
+                <li class="flex gap-x-4"><span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-gob-sand font-serif font-semibold text-gob-green" aria-hidden="true">2</span><span>Ik neem zo snel mogelijk contact met je op.</span></li>
+                <li class="flex gap-x-4"><span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-gob-sand font-serif font-semibold text-gob-green" aria-hidden="true">3</span><span>Samen kijken we of en hoe ik je kan helpen.</span></li>
+            </ol>
+        </div>
+
     </div>
-</div>
+</section>

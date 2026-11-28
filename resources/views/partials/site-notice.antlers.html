@@ -12,13 +12,13 @@
   data-site-notice
 >
   <div class="w-full max-w-lg rounded-2xl bg-white p-8 text-center text-[#32281E] shadow-2xl">
-    <h2 id="site-notice-titel" class="text-2xl font-bold sm:text-3xl">{{ footer:melding_titel ?? 'Website in ontwikkeling' }}</h2>
+    <h2 id="site-notice-titel" class="text-2xl text-gob-green sm:text-3xl">{{ footer:melding_titel ?? 'Website in ontwikkeling' }}</h2>
     <p class="mt-3 text-lg leading-relaxed">
       {{ footer:melding_tekst ?? 'We werken op dit moment aan de website. Hierdoor kan sommige informatie tijdelijk ontbreken of wijzigen.' }}
     </p>
     <button
       type="button"
-      class="mt-6 rounded-full bg-gob-blue px-6 py-3 text-base font-bold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gob-blue"
+      class="knop mt-6"
       data-site-notice-close
     >{{ footer:melding_knoptekst ?? 'Ik begrijp het' }}</button>
   </div>
