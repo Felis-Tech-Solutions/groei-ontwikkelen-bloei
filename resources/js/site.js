@@ -122,7 +122,9 @@ if (mobileMenu && menuButton) {
         menuOpen = open;
         mobileMenu.classList.toggle('hidden', !open);
         menuButton.setAttribute('aria-expanded', String(open));
+        // Pagina eronder niet laten meescrollen (body ook, voor iOS Safari).
         document.documentElement.classList.toggle('overflow-hidden', open);
+        document.body.classList.toggle('overflow-hidden', open);
 
         if (open) {
             header?.classList.remove('is-hidden');
