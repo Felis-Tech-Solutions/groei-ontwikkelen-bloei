@@ -12,7 +12,10 @@ return [
     |
     */
 
-    'strategy' => env('STATAMIC_STATIC_CACHING_STRATEGY', null),
+    // Standaard 'half': pagina's komen uit de cache, formulieren staan in {{ nocache }}.
+    // Eigen variabele, omdat de .env op de server STATAMIC_STATIC_CACHING_STRATEGY=null bevat
+    // (die staat buiten de deploy). Uitzetten: GOB_STATIC_CACHE=null in .env.
+    'strategy' => env('GOB_STATIC_CACHE', 'half'),
 
     /*
     |--------------------------------------------------------------------------
@@ -83,9 +86,8 @@ return [
 
         'class' => null,
 
-        'rules' => [
-            //
-        ],
+        // Kleine site: na elke wijziging in het dashboard de hele cache legen.
+        'rules' => 'all',
 
     ],
 
