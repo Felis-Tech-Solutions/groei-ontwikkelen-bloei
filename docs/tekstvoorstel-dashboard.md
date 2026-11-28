@@ -4,6 +4,37 @@ De teksten hieronder staan in het Statamic-dashboard (`/cp`), niet in de code. E
 
 De voorstellen gebruiken alleen wat al op de site staat. Waar een feit ontbreekt, staat **[invullen door klant]**.
 
+## Stand van zaken (28 november 2026)
+
+Al live aangepast in het dashboard:
+
+- Home: de hero-tekst, de knoptekst, de titel "Ik ben Susanne" en de tekst eronder.
+- Home: alt-tekst van de hero-foto.
+- Diensten:
+  - de typfout "verbindinga" is hersteld
+  - "Burn-out / depressie" staat nu met streepje
+  - de lege dienst "Rouw & verlies" is gedepubliceerd (niet verwijderd)
+  - de ondertitel van de overzichtspagina is aangepast
+- Footer:
+  - de tekst "Over ons" voor particulieren
+  - de kop "Over ons" en de kolomtitel "Informatie"
+  - knoptekst "Plan een kennismaking"
+  - het voorbeeldtelefoonnummer is weggehaald; de regel is verborgen tot er een echt nummer is
+- Footernavigatie: Diensten en Contact toegevoegd.
+- Over ons: knoptekst "Plan een kennismaking".
+
+Nog open, wacht op de klant:
+
+- het echte telefoonnummer
+- de namen en foto's van de paarden
+- een foto van Susanne
+- de veelgestelde vragen per dienst
+- een reactietermijn
+- de keuze tussen "Over ons" en "Wie ben ik"
+- de testimonials
+- de foto op home: er staat een watermerk van een fotograaf op (www.wix.com/michieldemolenaar). Controleer of er toestemming is om deze foto te gebruiken, of vervang hem door een eigen foto.
+- de melding "Website in ontwikkeling": pas uitzetten als het bovenstaande klaar is.
+
 ## 1. Home
 
 **Hero, tekst onder de titel** (Pagina's → Home → Header tekst)
