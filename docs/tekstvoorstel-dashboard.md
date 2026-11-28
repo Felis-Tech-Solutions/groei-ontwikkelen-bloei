@@ -28,7 +28,7 @@ De voorstellen gebruiken alleen wat al op de site staat. Waar een feit ontbreekt
 - Lege kaart "Rouw & verlies": verwijderen. De dienst "Hulp bij verlies" bestaat al.
 - Overzichtspagina: de ondertitel herhaalt alleen "Diensten". Voorstel: "Begeleiding met paarden bij burn-out, verlies en persoonlijke groei."
 - Schrijf overal "burn-out" (met streepje).
-- Vul per dienst bij "Wat kun je verwachten?" losse punten in, liefst met de praktische vragen:
+- Vul per dienst het nieuwe blok "Veelgestelde vragen" in (tabblad Inhoud, onder Werkwijze). Leeg laten verbergt het blok. Zoekmachines krijgen de vragen ook als gestructureerde data (FAQPage). Goede vragen om mee te beginnen:
   - hoe lang een sessie duurt **[invullen door klant]**
   - waar het plaatsvindt **[invullen door klant]**
   - of paardenervaring nodig is **[invullen door klant]**

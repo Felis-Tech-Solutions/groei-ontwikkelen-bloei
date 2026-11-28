@@ -56,6 +56,9 @@
     a {
         text-underline-offset: 0.2em;
     }
+    details.faq > summary::-webkit-details-marker {
+        display: none;
+    }
 }
 
 /* Knoppen. Licht vlak: oud roze met witte tekst. Teal vlak: roze met donkergroene tekst. */
