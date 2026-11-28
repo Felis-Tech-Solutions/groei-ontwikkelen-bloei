@@ -2,4 +2,6 @@ User-agent: *
 Disallow: /cp/
 Disallow: /!/
 
+# Voor taalmodellen: een overzicht met Markdown-versies van alle pagina's staat op
+# https://groeiontwikkelenbloei.nl/llms.txt en https://groeiontwikkelenbloei.nl/sitemap.md
 Sitemap: https://groeiontwikkelenbloei.nl/sitemap.xml

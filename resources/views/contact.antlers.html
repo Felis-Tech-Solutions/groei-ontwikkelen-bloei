@@ -39,6 +39,8 @@
             <div class="rounded-2xl bg-white p-6 ring-1 ring-gob-green/10 sm:p-8">
                 <h2 class="text-2xl text-gob-green">Stuur een bericht</h2>
 
+                {{# nocache: succes- en foutmeldingen horen bij deze bezoeker, niet bij de cache. #}}
+                {{ nocache }}
                 {{ form:create formset="contact" }}
                     {{ if success }}
                         <div class="mt-6 rounded-xl bg-gob-sand p-4 text-gob-green" role="status">
@@ -78,6 +80,7 @@
                         </button>
                     </div>
                 {{ /form:create }}
+                {{ /nocache }}
             </div>
         </div>
 
