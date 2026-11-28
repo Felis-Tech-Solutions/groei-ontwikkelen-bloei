@@ -58,16 +58,16 @@
     }
 }
 
-/* Knoppen. Licht vlak: klei met witte tekst. Teal vlak: zand met donkergroene tekst. */
+/* Knoppen. Licht vlak: oud roze met witte tekst. Teal vlak: roze met donkergroene tekst. */
 @layer components {
     .knop {
-        @apply inline-flex min-h-[44px] items-center justify-center gap-x-2 rounded-full bg-gob-clay px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-gob-clay-dark focus-visible:outline-gob-clay;
+        @apply inline-flex min-h-[44px] items-center justify-center gap-x-2 rounded-full bg-gob-rose px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-gob-rose-dark focus-visible:outline-gob-rose;
     }
     .knop-licht {
-        @apply inline-flex min-h-[44px] items-center justify-center gap-x-2 rounded-full bg-gob-sand px-6 py-3 text-base font-semibold text-gob-green shadow-sm transition-colors duration-200 hover:bg-white focus-visible:outline-gob-sand;
+        @apply inline-flex min-h-[44px] items-center justify-center gap-x-2 rounded-full bg-gob-blush px-6 py-3 text-base font-semibold text-gob-green shadow-sm transition-colors duration-200 hover:bg-gob-blush-light focus-visible:outline-gob-blush;
     }
     .bovenregel {
-        @apply text-sm font-semibold uppercase tracking-[0.12em] text-gob-clay;
+        @apply text-sm font-semibold uppercase tracking-[0.12em] text-gob-rose;
     }
     .bovenregel-licht {
         @apply text-sm font-semibold uppercase tracking-[0.12em] text-gob-sand;
