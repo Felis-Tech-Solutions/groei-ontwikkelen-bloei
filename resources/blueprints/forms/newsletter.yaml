@@ -9,4 +9,8 @@ tabs:
             field:
               input_type: email
               type: text
-              display: Email
+              display: E-mailadres
+              autocomplete: email
+              validate:
+                - required
+                - email

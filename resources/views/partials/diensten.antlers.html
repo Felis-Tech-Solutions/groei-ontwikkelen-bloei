@@ -32,19 +32,19 @@
 
 {{ if hero_tonen }}
 
-  <section class="w-full bg-gob-blue px-6 py-20 sm:py-28 lg:px-8">
+  <section class="w-full bg-gob-teal px-6 py-20 sm:py-28 lg:px-8">
 
     {{ if hero_uitlijning == "gecentreerd" }}
 
       <div class="mx-auto max-w-4xl text-center">
 
         {{ if hero_bovenregel }}
-          <p class="text-base font-semibold leading-7 text-pink-300">
+          <p class="bovenregel-licht">
             {{ hero_bovenregel }}
           </p>
         {{ /if }}
 
-        <h1 class="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        <h1 class="mt-3 text-4xl text-white sm:text-5xl">
           {{ hero_titel ?? title }}
         </h1>
 
@@ -59,11 +59,11 @@
             <div class="mt-8">
               <a
                 href="{{ hero_knop_link }}"
-                class="inline-flex items-center justify-center rounded-md bg-pink-300 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                class="knop-licht"
               >
                 {{ hero_knop_tekst ?? 'Neem contact op' }}
 
-                <span class="ml-2" aria-hidden="true">
+                <span aria-hidden="true">
                   →
                 </span>
               </a>
@@ -84,12 +84,12 @@
         {{ /if }}
 
           {{ if hero_bovenregel }}
-            <p class="text-base font-semibold leading-7 text-pink-300">
+            <p class="bovenregel-licht">
               {{ hero_bovenregel }}
             </p>
           {{ /if }}
 
-          <h1 class="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 class="mt-3 text-4xl text-white sm:text-5xl">
             {{ hero_titel ?? title }}
           </h1>
 
@@ -104,11 +104,11 @@
               <div class="mt-8">
                 <a
                   href="{{ hero_knop_link }}"
-                  class="inline-flex items-center justify-center rounded-md bg-pink-300 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  class="knop-licht"
                 >
                   {{ hero_knop_tekst ?? 'Neem contact op' }}
 
-                  <span class="ml-2" aria-hidden="true">
+                  <span aria-hidden="true">
                     →
                   </span>
                 </a>
@@ -154,12 +154,12 @@
     <header class="mx-auto max-w-3xl text-center">
 
       {{ if diensten_bovenregel }}
-        <p class="font-semibold text-pink-300">
+        <p class="bovenregel">
           {{ diensten_bovenregel }}
         </p>
       {{ /if }}
 
-      <h2 class="mt-2 text-3xl font-bold tracking-tight text-gob-green sm:text-4xl">
+      <h2 class="mt-3 text-3xl text-gob-green sm:text-4xl">
         {{ diensten_titel ?? 'Onze diensten' }}
       </h2>
 
@@ -189,7 +189,7 @@
       {{ collection:services sort="{services_sort}" }}
 
         <article
-          class="flex h-full flex-col rounded-2xl bg-white p-6 shadow-lg transition-transform duration-200 hover:scale-[1.02]"
+          class="flex h-full flex-col rounded-2xl bg-white p-6 shadow-[0_8px_24px_-12px_rgba(22,66,60,0.25)] ring-1 ring-gob-green/5"
         >
 
           {{ if diensten_afbeelding_tonen }}
@@ -224,7 +224,7 @@
 
           <h3
             class="
-              text-2xl font-bold text-gob-green
+              text-2xl text-gob-green
 
               {{ if diensten_afbeelding_tonen }}
                 {{ if dienst_hero_afbeelding }}
@@ -269,11 +269,11 @@
 
               <a
                 href="{{ permalink }}"
-                class="inline-flex items-center rounded-full bg-pink-300 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                class="inline-flex min-h-[44px] items-center gap-x-2 font-semibold text-gob-clay underline decoration-gob-clay/30 underline-offset-4 transition-colors hover:text-gob-clay-dark hover:decoration-gob-clay"
               >
-                {{ diensten_knoptekst ?? 'Meer informatie' }}
+                {{ diensten_knoptekst ?? 'Lees meer' }}<span class="sr-only"> over {{ dienst_titel ?? title }}</span>
 
-                <span class="ml-2" aria-hidden="true">
+                <span aria-hidden="true">
                   →
                 </span>
               </a>
@@ -312,14 +312,14 @@
 
 {{ if cta_tonen }}
 
-  <section class="w-full bg-gob-blue px-6 py-20 lg:px-8">
+  <section class="w-full bg-gob-teal px-6 py-20 lg:px-8">
 
     <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
 
       <div>
 
         {{ if cta_titel }}
-          <h2 class="text-3xl font-bold tracking-tight text-white">
+          <h2 class="text-3xl text-white">
             {{ cta_titel }}
           </h2>
         {{ /if }}
@@ -338,11 +338,11 @@
 
           <a
             href="{{ if cta_knop_link }}{{ cta_knop_link }}{{ else }}/contact{{ /if }}"
-            class="inline-flex items-center rounded-md bg-pink-300 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            class="knop-licht"
           >
             {{ cta_knop_tekst ?? 'Neem contact op' }}
 
-            <span class="ml-2" aria-hidden="true">
+            <span aria-hidden="true">
               →
             </span>
           </a>
