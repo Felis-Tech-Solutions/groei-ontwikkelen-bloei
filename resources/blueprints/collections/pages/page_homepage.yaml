@@ -43,7 +43,7 @@ tabs:
             field:
               type: text
               display: 'Primaire knoptekst'
-              default: 'Boek nu'
+              default: 'Plan een kennismaking'
               width: 50
           -
             handle: contact_button_link
