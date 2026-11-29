@@ -66,3 +66,50 @@
   }{{ /if }}
 }
 </script>
+
+{{# Kruimelpad voor zoekmachines (alle pagina's behalve home). #}}
+{{ if segment_1 }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ basis_zonder_slash }}" }{{ nav:breadcrumbs include_home="false" }},
+    { "@type": "ListItem", "position": {{ count + 1 }}, "name": {{ title | to_json }}, "item": "{{ basis_zonder_slash }}{{ url }}" }{{ /nav:breadcrumbs }}
+  ]
+}
+</script>
+{{ /if }}
+
+{{# Dienstpagina: de dienst zelf, aangeboden door de praktijk. #}}
+{{ if collection:handle == "services" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": {{ pagina_titel | to_json }},
+  "serviceType": "Paardencoaching",
+  "description": {{ omschrijving | trim | to_json }},
+  "url": "{{ basis_zonder_slash }}{{ pad }}",
+  "provider": { "@type": "ProfessionalService", "name": {{ site:name | to_json }}, "url": "{{ basis_url }}" }{{ if footer:address }},
+  "areaServed": { "@type": "Place", "name": {{ footer:address | to_json }} }{{ /if }}
+}
+</script>
+{{ /if }}
+
+{{# Algemene uitlegpagina: waar de pagina over gaat. #}}
+{{ if blueprint:handle == "page_general" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ pagina_titel | to_json }},
+  "description": {{ omschrijving | trim | to_json }},
+  "url": "{{ basis_zonder_slash }}{{ pad }}",
+  "inLanguage": "nl-NL",
+  "about": { "@type": "Thing", "name": "Paardencoaching" },
+  "isPartOf": { "@type": "WebSite", "name": {{ site:name | to_json }}, "url": "{{ basis_url }}" },
+  "publisher": { "@type": "ProfessionalService", "name": {{ site:name | to_json }}, "url": "{{ basis_url }}" }
+}
+</script>
+{{ /if }}
