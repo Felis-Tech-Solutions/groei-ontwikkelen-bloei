@@ -80,11 +80,6 @@ tabs:
         display: 'Over ons sectie'
         fields:
           -
-            handle: over_ons_home
-            field:
-              type: text
-              display: 'Kleine bovenregel'
-          -
             handle: over_ons_home_titel
             field:
               type: text

@@ -55,13 +55,6 @@ tabs:
         instructions: 'Leeg laten toont de standaardtekst.'
         fields:
           -
-            handle: intro_bovenregel
-            field:
-              type: text
-              display: 'Kleine bovenregel'
-              placeholder: 'Over ons'
-              width: 50
-          -
             handle: intro_titel
             field:
               type: text
@@ -78,13 +71,6 @@ tabs:
         instructions: 'Leeg laten toont de standaardtekst.'
         fields:
           -
-            handle: missie_bovenregel
-            field:
-              type: text
-              display: 'Kleine bovenregel'
-              placeholder: 'Mijn missie'
-              width: 50
-          -
             handle: missie_titel
             field:
               type: text
@@ -95,13 +81,6 @@ tabs:
             field:
               type: textarea
               display: Tekst
-          -
-            handle: waarom_bovenregel
-            field:
-              type: text
-              display: 'Blok: kleine bovenregel'
-              placeholder: 'Waarom paardencoaching?'
-              width: 50
           -
             handle: waarom_titel
             field:
@@ -117,13 +96,6 @@ tabs:
         display: Aanpak
         instructions: 'Leeg laten toont de standaardtekst.'
         fields:
-          -
-            handle: aanpak_bovenregel
-            field:
-              type: text
-              display: 'Kleine bovenregel'
-              placeholder: 'Mijn aanpak'
-              width: 50
           -
             handle: aanpak_titel
             field:
@@ -152,13 +124,6 @@ tabs:
         display: Paarden
         instructions: 'Leeg laten toont de standaardtekst.'
         fields:
-          -
-            handle: paarden_bovenregel
-            field:
-              type: text
-              display: 'Kleine bovenregel'
-              placeholder: 'Mijn paarden'
-              width: 50
           -
             handle: paarden_titel
             field:
@@ -201,13 +166,6 @@ tabs:
         display: Afsluiting
         instructions: 'Het blauwe blok onderaan. Leeg laten toont de standaardtekst.'
         fields:
-          -
-            handle: afsluiting_bovenregel
-            field:
-              type: text
-              display: 'Kleine bovenregel'
-              placeholder: Praktijk
-              width: 50
           -
             handle: afsluiting_titel
             field:

@@ -8,13 +8,18 @@
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
         {{ vite src="resources/js/site.js|resources/css/site.css" }}
     </head>
     <body class="bg-gob-bg font-sans leading-normal text-gray-800">
+        <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-gob-green focus:shadow-lg">Naar de inhoud</a>
         {{ partial:navigation }}
-        <!-- inhoud:begin -->
-        {{ template_content }}
-        <!-- inhoud:eind -->
+        <main id="inhoud" tabindex="-1" class="focus:outline-none">
+            {{ partial:hero }}
+            <!-- inhoud:begin -->
+            {{ template_content }}
+            <!-- inhoud:eind -->
+        </main>
         {{ partial:footer }}
         {{ partial:site-notice }}
     </body>

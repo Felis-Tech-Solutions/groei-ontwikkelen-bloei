@@ -22,6 +22,7 @@ export default {
               'gob-blush-light': '#FCE8F0',
               'gob-rose': '#A84B69',
               'gob-rose-dark': '#8C3D57',
+              'gob-cream': '#FFFDEB',
               'gob-sand': '#F5ECD7',
               'gob-brown':'#674636',
               'gob-bg':'#F9F9E3',

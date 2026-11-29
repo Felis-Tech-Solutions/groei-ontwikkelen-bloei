@@ -113,11 +113,6 @@ tabs:
         display: Werkwijze
         fields:
 
-          -
-            handle: werkwijze_bovenregel
-            field:
-              type: text
-              display: Kleine titel
 
           -
             handle: werkwijze_titel
