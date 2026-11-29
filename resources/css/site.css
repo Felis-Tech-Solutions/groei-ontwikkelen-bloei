@@ -52,6 +52,11 @@
     body {
         overflow-wrap: break-word;
     }
+    /* Gridkolommen mogen smaller worden dan hun langste woord, anders duwt bijvoorbeeld
+       "Paardencoaching" bij 200% tekst de hele kolom buiten beeld. */
+    .grid > * {
+        min-width: 0;
+    }
     ::selection {
         @apply bg-gob-sand text-gob-green;
     }
