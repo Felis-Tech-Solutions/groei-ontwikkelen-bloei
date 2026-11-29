@@ -47,6 +47,11 @@
     p, li {
         text-wrap: pretty;
     }
+    /* Lange woorden (zoals "begeleiding" of een e-mailadres) breken af bij een grote tekstinstelling
+       in plaats van de pagina breder te maken. */
+    body {
+        overflow-wrap: break-word;
+    }
     ::selection {
         @apply bg-gob-sand text-gob-green;
     }
@@ -69,41 +74,56 @@
     .knop-licht {
         @apply inline-flex min-h-[44px] items-center justify-center gap-x-2 rounded-full bg-gob-blush px-6 py-3 text-base font-semibold text-gob-green shadow-sm transition-colors duration-200 hover:bg-gob-blush-light focus-visible:outline-gob-blush;
     }
-    .bovenregel {
-        @apply text-sm font-semibold uppercase tracking-[0.12em] text-gob-rose;
-    }
-    .bovenregel-licht {
-        @apply text-sm font-semibold uppercase tracking-[0.12em] text-gob-sand;
-    }
 }
 
-/* Vaste header: verdwijnt bij naar beneden scrollen, komt compact terug bij omhoog scrollen. */
+/* Vaste header: verdwijnt bij naar beneden scrollen, komt compact terug bij omhoog scrollen.
+   Alles via transform, zodat er tijdens het scrollen niets opnieuw uitgelijnd hoeft te worden.
+   Compact: de header schuift --inkort omhoog, de navigatie de helft terug (blijft gecentreerd)
+   en het logo schaalt. Mobiel 96 naar 60 px, desktop 136 naar 64 px. */
 @layer components {
     .site-header {
+        --inkort: 36px;
+        --logo-schaal: 0.69;
         transition: transform 300ms ease, box-shadow 300ms ease;
     }
     .site-nav {
         @apply py-4 lg:py-5;
-        transition: padding 300ms ease;
+        transition: transform 300ms ease;
     }
     .site-logo {
         @apply h-16 lg:h-24;
-        transition: height 300ms ease;
+        transform-origin: left center;
+        transition: transform 300ms ease;
     }
     .site-header-spacer {
         @apply h-24 lg:h-[8.5rem];
     }
+    @media (min-width: 1024px) {
+        .site-header {
+            --inkort: 72px;
+            --logo-schaal: 0.5;
+        }
+    }
     .site-header.is-compact {
         @apply shadow-lg;
+        transform: translateY(calc(var(--inkort) * -1));
     }
     .site-header.is-compact .site-nav {
-        @apply py-2;
+        transform: translateY(calc(var(--inkort) / 2));
     }
     .site-header.is-compact .site-logo {
-        @apply h-11 lg:h-12;
+        transform: scale(var(--logo-schaal));
     }
     .site-header.is-hidden {
         transform: translateY(-100%);
+    }
+
+    /* In em, zodat het meeschaalt met de tekstgrootte die de bezoeker in de browser instelt:
+       bij 16 px valt dit onder 352 px breed, bij 200% tekst onder 704 px. */
+    @media (max-width: 22em) {
+        .header-cta {
+            display: none;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

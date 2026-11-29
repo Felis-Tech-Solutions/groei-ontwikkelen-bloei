@@ -7,10 +7,10 @@
 
 <header class="site-header fixed inset-x-0 top-0 z-50 bg-gob-teal" data-site-header>
   <nav class="site-nav mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 lg:px-8" aria-label="Hoofdmenu">
-    <div class="flex lg:flex-1">
-      <a href="/" class="-m-1.5 p-1.5">
+    <div class="flex min-w-0 lg:flex-1">
+      <a href="/" class="-m-1.5 block min-w-0 p-1.5">
         <img
-          class="site-logo w-auto"
+          class="site-logo w-auto max-w-full object-contain object-left"
           src="/images/logo.svg"
           alt="{{ site:name }} – naar de homepage"
           width="425"
@@ -38,10 +38,11 @@
       >{{ footer:boek_knop_tekst ?? 'Plan een kennismaking' }}</a>
     </div>
 
-    <div class="flex items-center gap-x-4 lg:hidden">
+    {{# Bij een grote tekstinstelling (em-mediaquery) verdwijnt "Kennismaken"; hij staat ook in het menu. #}}
+    <div class="flex shrink-0 items-center gap-x-4 lg:hidden">
       <a
         href="{{ if footer:boek_knop_link }}{{ footer:boek_knop_link }}{{ else }}/contact{{ /if }}"
-        class="knop-licht px-4 py-2 text-sm"
+        class="knop-licht whitespace-nowrap px-4 py-2 text-sm header-cta"
       >Kennismaken</a>
       <button
         type="button"
@@ -93,49 +94,3 @@
     </div>
   </div>
 </header>
-
-{{ if header_title }}
-  {{# Grote hero: alleen op pagina's met deze velden (de homepage). #}}
-  <!-- hero:begin -->
-  <div class="bg-gob-teal" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 90%);">
-    <div class="relative isolate overflow-hidden pt-28 lg:pt-36">
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-6 pb-32 pt-12 md:flex-row lg:px-8 lg:pb-48 lg:pt-20">
-        <div class="max-w-xl md:w-1/2">
-          <h1 class="text-4xl text-white sm:text-6xl">{{ header_title }}</h1>
-          {{ if header_ondertitel }}
-            <p class="mt-4 max-w-[40ch] font-serif text-xl italic leading-8 text-white/90 sm:text-2xl">{{ header_ondertitel }}</p>
-          {{ /if }}
-          {{ if header_tekst }}
-            <div class="mt-6 max-w-[60ch] text-lg leading-8 text-white/90">{{ header_tekst }}</div>
-          {{ /if }}
-          <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-            {{# Geen knop die naar de pagina zelf verwijst (bijvoorbeeld "Boek nu" op de contactpagina). #}}
-            {{ knop_doel = contact_button_link ?? '/contact' }}
-            {{ if contact_button && knop_doel != url && knop_doel != permalink }}
-              <a href="{{ knop_doel }}" class="knop-licht">
-                {{ contact_button }}
-              </a>
-            {{ /if }}
-            {{ if about_us_button }}
-              <a href="{{ if about_us_button_link }}{{ about_us_button_link }}{{ else }}/over-ons{{ /if }}" class="inline-flex min-h-[44px] items-center text-base font-semibold text-white underline decoration-white/40 hover:decoration-white">
-                {{ about_us_button }} <span aria-hidden="true">→</span>
-              </a>
-            {{ /if }}
-          </div>
-        </div>
-        {{ if hero_image }}
-          <div class="md:w-1/2">
-            {{ hero_image }}
-              {{ partial:afbeelding class="h-auto w-full rounded-2xl object-cover" :alt="alt ?? ''" sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" }}
-            {{ /hero_image }}
-          </div>
-        {{ /if }}
-      </div>
-
-    </div>
-  </div>
-  <!-- hero:eind -->
-{{ else }}
-  {{# Ruimte onder de vaste header op alle andere pagina's. #}}
-  <div class="site-header-spacer bg-gob-teal" aria-hidden="true"></div>
-{{ /if }}

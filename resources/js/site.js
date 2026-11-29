@@ -13,7 +13,7 @@ if (header) {
         const y = Math.max(window.scrollY, 0);
         const pastHeader = y > header.offsetHeight;
 
-        header.classList.toggle('is-compact', pastHeader);
+        header.classList.toggle('is-compact', pastHeader && !menuOpen);
 
         // Kleine bewegingen negeren, zodat de header niet gaat knipperen.
         if (Math.abs(y - lastY) > 4) {
@@ -127,7 +127,8 @@ if (mobileMenu && menuButton) {
         document.body.classList.toggle('overflow-hidden', open);
 
         if (open) {
-            header?.classList.remove('is-hidden');
+            // Het menu staat in de header; een transform op de header zou het vaste menu verschuiven.
+            header?.classList.remove('is-hidden', 'is-compact');
             mobileMenu.querySelector('[data-menu-close]:not(.fixed)')?.focus();
         } else {
             menuButton.focus();
@@ -145,8 +146,33 @@ if (mobileMenu && menuButton) {
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menuOpen) {
+        if (!menuOpen) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
             setMenu(false);
+            return;
+        }
+
+        // Focus binnen het menu houden (het is een modaal venster).
+        if (event.key === 'Tab') {
+            const focusbaar = [...mobileMenu.querySelectorAll('a[href], button:not([disabled])')]
+                .filter((el) => el.offsetParent !== null);
+            const eerste = focusbaar[0];
+            const laatste = focusbaar[focusbaar.length - 1];
+
+            if (!eerste) {
+                return;
+            }
+
+            if (event.shiftKey && (document.activeElement === eerste || !mobileMenu.contains(document.activeElement))) {
+                event.preventDefault();
+                laatste.focus();
+            } else if (!event.shiftKey && (document.activeElement === laatste || !mobileMenu.contains(document.activeElement))) {
+                event.preventDefault();
+                eerste.focus();
+            }
         }
     });
 }

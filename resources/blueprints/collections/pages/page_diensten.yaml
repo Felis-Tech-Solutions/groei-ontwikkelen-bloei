@@ -119,13 +119,6 @@ tabs:
         display: Dienstenoverzicht
         instructions: 'Bepaal hoe de diensten uit de collectie Diensten worden getoond.'
         fields:
-          -
-            handle: diensten_bovenregel
-            field:
-              type: text
-              display: Bovenregel
-              instructions: 'Kleine tekst boven de titel van het overzicht.'
-              width: 50
 
           -
             handle: diensten_titel

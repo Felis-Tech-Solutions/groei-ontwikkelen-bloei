@@ -8,11 +8,10 @@
 {{# Staat er een titel in de header, dan is deze kop een h2 (één h1 per pagina). #}}
 {{ intro_kop = header_title ? 'h2' : 'h1' }}
 
-<section class="w-full bg-[#fffdeb] px-6 py-20 sm:py-28 lg:px-8">
+<section class="w-full bg-gob-cream px-6 py-20 sm:py-28 lg:px-8">
   <div class="mx-auto max-w-7xl">
     <div class="mx-auto max-w-3xl text-center">
-      <p class="bovenregel">{{ intro_bovenregel ?? 'Over ons' }}</p>
-      <{{ intro_kop }} class="mt-3 text-4xl text-gob-green sm:text-5xl">
+      <{{ intro_kop }} class="text-4xl text-gob-green sm:text-5xl">
         {{ intro_titel ?? 'Een veilige ruimte voor herstel, groei en balans' }}
       </{{ intro_kop }}>
       <p class="mx-auto mt-6 max-w-[65ch] text-lg leading-8 text-gray-700">
@@ -25,8 +24,7 @@
 <section class="w-full bg-white px-6 py-20 lg:px-8">
   <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
     <div>
-      <p class="bovenregel">{{ missie_bovenregel ?? 'Mijn missie' }}</p>
-      <h2 class="mt-3 text-3xl text-gob-green sm:text-4xl">
+      <h2 class="text-3xl text-gob-green sm:text-4xl">
         {{ missie_titel ?? 'Verlies, stress en onzekerheid omzetten naar rust en zelfinzicht' }}
       </h2>
       <p class="mt-6 text-lg leading-8 text-gray-700">
@@ -34,11 +32,10 @@
       </p>
     </div>
 
-    <div class="rounded-3xl bg-[#fffdeb] p-8 shadow-lg ring-1 ring-gob-green/10">
+    <div class="rounded-3xl bg-gob-cream p-8 shadow-lg ring-1 ring-gob-green/10">
       <div class="space-y-6">
         <div>
-          <p class="bovenregel">{{ waarom_bovenregel ?? 'Waarom paardencoaching?' }}</p>
-          <h3 class="mt-3 text-2xl text-gob-green">
+          <h3 class="text-2xl text-gob-green">
             {{ waarom_titel ?? 'De paarden helpen om te voelen wat je soms niet kunt zeggen' }}
           </h3>
         </div>
@@ -50,11 +47,10 @@
   </div>
 </section>
 
-<section class="w-full bg-[#fffdeb] px-6 py-20 lg:px-8">
+<section class="w-full bg-gob-cream px-6 py-20 lg:px-8">
   <div class="mx-auto max-w-7xl">
     <div class="mx-auto max-w-3xl text-center">
-      <p class="bovenregel">{{ aanpak_bovenregel ?? 'Mijn aanpak' }}</p>
-      <h2 class="mt-3 text-3xl text-gob-green sm:text-4xl">
+      <h2 class="text-3xl text-gob-green sm:text-4xl">
         {{ aanpak_titel ?? 'Vertrouwen, echtheid en groei staan centraal' }}
       </h2>
     </div>
@@ -98,8 +94,7 @@
 <section class="w-full bg-white px-6 py-20 lg:px-8">
   <div class="mx-auto max-w-7xl">
     <div class="mx-auto max-w-3xl text-center">
-      <p class="bovenregel">{{ paarden_bovenregel ?? 'Mijn paarden' }}</p>
-      <h2 class="mt-3 text-3xl text-gob-green sm:text-4xl">
+      <h2 class="text-3xl text-gob-green sm:text-4xl">
         {{ paarden_titel ?? 'Elk paard heeft een eigen energie, karakter en begeleiding' }}
       </h2>
     </div>
@@ -107,7 +102,7 @@
     <div class="mt-12 grid gap-8 md:grid-cols-3">
       {{ if paarden }}
         {{ paarden }}
-          <article class="rounded-2xl bg-[#f9f9e3] p-8 shadow-lg ring-1 ring-gob-green/10">
+          <article class="rounded-2xl bg-gob-bg p-8 shadow-lg ring-1 ring-gob-green/10">
             {{ if foto }}
               {{ foto }}
                 <img class="mb-6 h-20 w-20 rounded-full object-cover" src="{{ glide :src="url" width="160" height="160" fit="crop_focal" format="webp" quality="80" }}" alt="{{ alt ?? naam }}" width="80" height="80" loading="lazy" decoding="async">
@@ -127,33 +122,34 @@
           </article>
         {{ /paarden }}
       {{ else }}
-        <article class="rounded-2xl bg-[#f9f9e3] p-8 shadow-lg ring-1 ring-gob-green/10">
-          <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gob-teal text-xl font-bold text-white">
-            P1
+        {{# Voorbeeldinhoud tot de echte paarden in het dashboard staan (Over ons, tab Paarden). #}}
+        <article class="rounded-2xl bg-gob-bg p-8 shadow-lg ring-1 ring-gob-green/10">
+          <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gob-teal font-serif text-2xl font-semibold text-white" aria-hidden="true">
+            R
           </div>
-          <h3 class="text-2xl text-gob-green">Paard 1</h3>
+          <h3 class="text-2xl text-gob-green">De rustige</h3>
           <p class="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-gob-rose">Rust &amp; veiligheid</p>
           <p class="mt-4 text-base leading-7 text-gray-700">
             Dit paard brengt een kalme aanwezigheid en helpt cliënten snel tot rust te komen en vertrouwen te voelen.
           </p>
         </article>
 
-        <article class="rounded-2xl bg-[#f9f9e3] p-8 shadow-lg ring-1 ring-gob-green/10">
-          <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gob-green text-xl font-bold text-white">
-            P2
+        <article class="rounded-2xl bg-gob-bg p-8 shadow-lg ring-1 ring-gob-green/10">
+          <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gob-green font-serif text-2xl font-semibold text-white" aria-hidden="true">
+            G
           </div>
-          <h3 class="text-2xl text-gob-green">Paard 2</h3>
+          <h3 class="text-2xl text-gob-green">De gevoelige</h3>
           <p class="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-gob-rose">Diepte &amp; verbinding</p>
           <p class="mt-4 text-base leading-7 text-gray-700">
             Deze paardenpartner helpt bij het zichtbaar maken van gevoelens die moeilijk te benoemen zijn, waardoor er ruimte ontstaat voor eerlijkheid en inzicht.
           </p>
         </article>
 
-        <article class="rounded-2xl bg-[#f9f9e3] p-8 shadow-lg ring-1 ring-gob-green/10">
-          <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gob-rose text-xl font-bold text-white">
-            P3
+        <article class="rounded-2xl bg-gob-bg p-8 shadow-lg ring-1 ring-gob-green/10">
+          <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gob-rose font-serif text-2xl font-semibold text-white" aria-hidden="true">
+            K
           </div>
-          <h3 class="text-2xl text-gob-green">Paard 3</h3>
+          <h3 class="text-2xl text-gob-green">De krachtige</h3>
           <p class="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-gob-rose">Kracht &amp; beweging</p>
           <p class="mt-4 text-base leading-7 text-gray-700">
             Met deze energie kom je vaak dichter bij je eigen grenzen, veerkracht en natuurlijke beweging in leven en denken.
@@ -166,8 +162,7 @@
 
 <section class="w-full bg-gob-teal px-6 py-20 lg:px-8">
   <div class="mx-auto max-w-5xl text-center">
-    <p class="bovenregel-licht">{{ afsluiting_bovenregel ?? 'Praktijk' }}</p>
-    <h2 class="mt-3 text-3xl text-white sm:text-4xl">
+    <h2 class="text-3xl text-white sm:text-4xl">
       {{ afsluiting_titel ?? 'Wil je weten wat paardencoaching voor jou kan betekenen?' }}
     </h2>
     <p class="mt-6 text-lg leading-8 text-white/90">
