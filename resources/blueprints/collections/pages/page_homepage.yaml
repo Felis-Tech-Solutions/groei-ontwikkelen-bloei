@@ -32,6 +32,13 @@ tabs:
               validate:
                 - required
           -
+            handle: header_ondertitel
+            field:
+              type: text
+              display: 'Ondertitel (onder de titel)'
+              instructions: 'Korte zin onder de grote titel. Leeg laten verbergt hem.'
+              width: 50
+          -
             handle: header_tekst
             field:
               remove_empty_nodes: false

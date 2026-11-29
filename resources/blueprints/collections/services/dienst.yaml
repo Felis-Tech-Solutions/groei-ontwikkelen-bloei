@@ -21,7 +21,8 @@ tabs:
             handle: dienst_bovenregel
             field:
               type: text
-              display: Bovenregel
+              display: 'Ondertitel (onder de titel)'
+              instructions: 'Korte zin onder de grote titel.'
 
           -
             handle: dienst_titel
